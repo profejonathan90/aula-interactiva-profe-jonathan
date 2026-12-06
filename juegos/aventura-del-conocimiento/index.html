@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10182d"><title>Aventura del Conocimiento | Profe Jonathan</title>
+<style>
+:root{--bg:#0b1020;--panel:#151f38;--panel2:#1d2b4b;--ink:#f5f7ff;--muted:#aab7d3;--gold:#ffd166;--cyan:#53d8fb;--pink:#ff6b9a;--green:#7ce0a3}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 5%,#273c67 0,transparent 35%),linear-gradient(135deg,#080d1b,#101a32 65%,#172342);font-family:Inter,system-ui,Segoe UI,sans-serif;color:var(--ink);min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;border-bottom:1px solid #ffffff20;background:#080e1dcc;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{font-weight:900;letter-spacing:.08em;display:flex;align-items:center;gap:10px}.brand img{width:42px;height:42px;object-fit:cover;border-radius:12px;border:2px solid #ffffff55}.brand span{color:var(--gold)}.tag{color:var(--muted);font-size:.82rem}
+main{max-width:1120px;margin:auto;padding:28px 18px 70px}.hero{padding:30px;border:1px solid #ffffff22;border-radius:28px;background:linear-gradient(120deg,#263d68dd,#171f3bdd);box-shadow:0 22px 60px #0005}
+h1{font-size:clamp(2rem,5vw,3.8rem);line-height:1;margin:8px 0 14px}.hero p{max-width:720px;color:#d2ddf4;line-height:1.6}.eyebrow{color:var(--gold);font-weight:800;letter-spacing:.15em;font-size:.75rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:22px 0}.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid #ffffff20;border-radius:22px;padding:20px;box-shadow:0 14px 30px #0003}.world{min-height:190px;position:relative;overflow:hidden}.world:after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;right:-50px;bottom:-70px;background:#ffffff10}.icon{font-size:2.6rem}.world h3{margin:8px 0}.world p{color:var(--muted);font-size:.9rem;line-height:1.4}
+button,.btn{border:0;border-radius:13px;padding:12px 17px;background:var(--gold);color:#17213a;font-weight:850;cursor:pointer;transition:.18s;display:inline-block}button:hover,.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}button.secondary{background:#2a3b61;color:white;border:1px solid #ffffff2a}button.good{background:var(--green)}button.danger{background:var(--pink)}
+input,select{background:#0e1830;color:white;border:1px solid #ffffff30;border-radius:12px;padding:12px;width:100%;margin:6px 0 12px}
+label{font-size:.86rem;color:#c5d0e7;font-weight:700}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.hidden{display:none!important}
+.bar{height:10px;background:#ffffff18;border-radius:20px;overflow:hidden}.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--green));width:0;transition:width .3s}
+.question{font-size:clamp(1.15rem,3vw,1.65rem);font-weight:850;line-height:1.35;margin:22px 0}.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.answers button{background:#26385e;color:white;text-align:left;border:1px solid #ffffff26;min-height:66px}.answers button.correct{background:#176b4a}.answers button.wrong{background:#81364e}.meta{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:.85rem}.pill{background:#ffffff14;border:1px solid #ffffff22;border-radius:30px;padding:7px 11px}
+.feedback{margin-top:16px;padding:14px;border-radius:14px;background:#ffffff12;line-height:1.5}.small{font-size:.85rem;color:var(--muted)}.section-title{margin:32px 0 8px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{padding:10px;border-bottom:1px solid #ffffff20;text-align:left}th{color:var(--gold)}
+footer{text-align:center;color:var(--muted);padding:30px;font-size:.8rem}
+@media(max-width:600px){header{padding:12px 16px}.tag{display:none}.hero{padding:22px}.answers{grid-template-columns:1fr}.card{padding:16px}}
+</style><link rel="manifest" href="manifest.webmanifest"><script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js"));</script></head><body>
+<header><div class="brand"><img src="profe-jonathan-logo.webp" alt="Marca Profe Jonathan"><div>PROFE <span>JONATHAN</span><div class="small">AVENTURA DEL CONOCIMIENTO</div></div></div><div class="tag">6.º · JAGUARES & LINCES</div><button class="secondary" onclick="showTeacher()">Panel docente</button></header>
+<main>
+<section id="home">
+<div class="hero"><div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap"><img src="profe-jonathan-logo.webp" alt="Profe Jonathan" style="width:112px;height:112px;object-fit:cover;border-radius:22px;border:3px solid #ffffff55;box-shadow:0 12px 30px #0005"><div><div class="eyebrow">VIDEOJUEGO EDUCATIVO · FASE 5</div><h1>AVENTURA DEL<br><span style="color:var(--gold)">CONOCIMIENTO</span></h1></div></div><p>Cuatro mundos, misiones progresivas y desafíos para demostrar lo que sabes. Explora, gana experiencia y desbloquea insignias. Cada respuesta te enseña algo: lee la retroalimentación antes de continuar.</p>
+<div class="row"><div><label>Nombre del estudiante</label><input id="student" placeholder="Escribe tu nombre"></div><div><label>Grupo</label><select id="team"><option>Jaguares</option><option>Linces</option></select></div><div><label>Código de clase (lo comparte el docente)</label><input id="classcode" placeholder="Ej. SUTH6DIC"></div></div><button onclick="startGame()">Entrar a la aventura →</button> <span class="small">No necesitas crear una cuenta.</span></div>
+<h2 class="section-title">Selecciona tu mundo</h2><div class="grid">
+<div class="card world"><div class="icon">🏛️</div><h3>Ciudad de los Acuerdos</h3><p>Normas, reglas, reglamentos, estructura documental, formas verbales, inclusión y convivencia.</p><button onclick="quickWorld('lenguajes')">Explorar mundo</button></div>
+<div class="card world"><div class="icon">🔷</div><h3>Reino de los Números</h3><p>Potencias cuadradas, base, exponente, cuadrados perfectos, arreglos, áreas y problemas.</p><button onclick="quickWorld('mates')">Explorar mundo</button></div>
+<div class="card world"><div class="icon">🌍</div><h3>Atlas del Tiempo</h3><p>Continentes, océanos, regiones, criterios, homininos, Paleolítico, Neolítico y sedentarismo.</p><button onclick="quickWorld('historia')">Explorar mundo</button></div>
+<div class="card world"><div class="icon">🧬</div><h3>Laboratorio Humano</h3><p>Sistema nervioso, movimientos, reflejos, sistema óseo, lesiones, inmunidad, vacunas e higiene.</p><button onclick="quickWorld('ciencias')">Explorar mundo</button></div>
+</div>
+</section>
+<section id="game" class="hidden"><div class="card">
+<div class="meta"><span id="worldname" class="pill">Misión</span><span id="counter" class="pill"></span><span id="xp" class="pill">0 XP</span><span id="timer" class="pill">⏱ 00:00</span></div>
+<div class="bar" style="margin-top:14px"><i id="progress"></i></div><div class="eyebrow" id="topic" style="margin-top:20px"></div><div class="question" id="q"></div><div class="answers" id="answers"></div><div id="feedback" class="feedback hidden"></div><div style="display:flex;justify-content:space-between;gap:10px;margin-top:20px"><button class="secondary" onclick="leaveGame()">Salir</button><button id="next" class="hidden" onclick="nextQ()">Siguiente desafío →</button></div>
+</div></section>
+<section id="result" class="hidden"><div class="hero"><div class="eyebrow">MISIÓN COMPLETADA</div><h1 id="resulttitle">¡Excelente!</h1><p id="resulttext"></p><div class="grid"><div class="card"><div class="small">PUNTUACIÓN</div><h2 id="scoreout">0</h2></div><div class="card"><div class="small">PRECISIÓN</div><h2 id="accuracy">0%</h2></div><div class="card"><div class="small">EXPERIENCIA</div><h2 id="xpout">0 XP</h2></div></div><p id="syncstatus" class="small"></p><button onclick="backHome()">Volver al mapa</button></div></section>
+<section id="teacher" class="hidden"><div class="hero"><div class="eyebrow">SOLO DOCENTE</div><h1>Panel de resultados</h1><p>Los resultados de los alumnos se consultan aquí cuando el proyecto se conecta a una base de datos en línea. Puedes descargar los registros de demostración guardados en este navegador.</p><div class="row"><div><label>Correo institucional docente</label><input type="email" id="teacheremail" value="jimenez.jonathan@colegioinglessutherland.com" readonly></div><div style="align-self:end"><button onclick="teacherLogin()">Enviar enlace de acceso</button></div></div><p id="teacherstatus" class="small"></p><div id="teacherdata" class="hidden"><div class="row"><div class="card"><div class="small">INTENTOS</div><h2 id="attempts">0</h2></div><div class="card"><div class="small">PROMEDIO</div><h2 id="average">0%</h2></div></div><div class="tablewrap"><table><thead><tr><th>Alumno</th><th>Grupo</th><th>Mundo</th><th>Aciertos</th><th>Precisión</th><th>Fecha</th></tr></thead><tbody id="rows"></tbody></table></div><button onclick="downloadCSV()">Descargar CSV</button></div></div></section>
+</main><footer>Material didáctico · Colegio Inglés Sutherland · Profe Jonathan Muñoz Jiménez</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./config.js"></script>
+<script>
+const BANK={
+lenguajes:[
+["Normas y convivencia","¿Cuál es la función principal de una norma dentro de un grupo?","Organizar la convivencia y orientar conductas","Castigar cualquier error","Impedir que alguien opine","Hacer que todos piensen igual","Las normas establecen pautas compartidas, responsabilidades y ayudan a prevenir conflictos."],
+["Normas y convivencia","¿Qué diferencia mejor a un reglamento de una norma?","El reglamento reúne y organiza varias normas","La norma siempre tiene capítulos","El reglamento solo se usa en casa","No existe diferencia","Una norma es una indicación; un reglamento es una colección organizada de normas."],
+["Estructura del reglamento","¿Qué elemento expresa el tema general del documento?","Título","Inciso","Numeral","Firma","El título permite reconocer el objetivo y contenido del reglamento."],
+["Estructura del reglamento","¿Para qué sirven los subtítulos?","Organizan las normas por temas","Sustituyen todas las reglas","Indican quién ganó","Decoran sin organizar","Los subtítulos agrupan reglas relacionadas y facilitan la consulta."],
+["Estructura del reglamento","¿Qué presentan los artículos?","Normas específicas","Solo dibujos","Preguntas de examen","Nombres de autores","Los artículos contienen disposiciones concretas del reglamento."],
+["Estructura del reglamento","¿Qué función cumplen los incisos?","Desglosar detalles de una disposición","Cambiar el título","Eliminar normas","Indicar el número de páginas","Los incisos precisan aspectos o condiciones de un artículo."],
+["Redacción de reglas","¿Cuál regla está redactada en infinitivo?","Respetar los turnos para participar","Respeta los turnos","Los alumnos respetarán los turnos","¡Respeto!","El infinitivo termina en -ar, -er o -ir."],
+["Redacción de reglas","¿Cuál enunciado utiliza el imperativo?","Escucha con atención a tus compañeros","Escuchar a los compañeros","Los alumnos escucharán","La escucha atenta","El imperativo expresa una indicación directa."],
+["Redacción de reglas","¿Cuál utiliza futuro de indicativo?","Los equipos cuidarán los materiales","Cuida los materiales","Cuidar los materiales","Cuidado de materiales","“Cuidarán” expresa una acción en futuro."],
+["Redacción de reglas","¿Qué característica debe tener una regla bien escrita?","Ser breve, clara, precisa y posible de cumplir","Ser extensa y ambigua","Usar palabras difíciles","Aplicarse solo a algunos","La claridad permite que todas las personas comprendan lo acordado."],
+["Convivencia e inclusión","Una regla prohíbe participar a quien aprende más lento. ¿Qué problema tiene?","Es excluyente e injusta","Es más eficiente","Es una regla inclusiva","No necesita revisarse","Un reglamento debe garantizar participación y trato equitativo."],
+["Resolución de conflictos","Dos alumnos no están de acuerdo. ¿Qué acción es más adecuada?","Escuchar argumentos y buscar un acuerdo","Gritar para imponer una idea","Ignorar a una persona","Romper el reglamento","El diálogo y la negociación permiten resolver desacuerdos pacíficamente."],
+["Aplicación","¿Cuál es una ventaja de tener el reglamento por escrito?","Todos pueden consultarlo y conocer los acuerdos","Nadie necesita comprenderlo","Evita escuchar opiniones","Solo lo conoce el director","Un documento escrito hace visibles los acuerdos compartidos."],
+["Aplicación","¿Qué debe hacerse antes de publicar el reglamento final?","Revisar claridad, concordancia y ortografía","Agregar reglas sin consultar","Quitar los subtítulos","Evitar leerlo","La revisión mejora precisión y comprensión del documento."]
+],
+mates:[
+["Significado de potencia","¿Cómo se representa 6 × 6 como potencia cuadrada?","6²","6³","2⁶","6 + 6","La base 6 se repite como factor dos veces: 6 × 6."],
+["Base y exponente","En 9², ¿cuál es la base?","9","2","18","81","La base es el número que se multiplica por sí mismo."],
+["Base y exponente","En 12², ¿cuál es el exponente?","2","12","24","144","El exponente 2 indica que la base aparece dos veces como factor."],
+["Cálculo","¿Cuánto es 4²?","16","8","12","24","4² = 4 × 4 = 16."],
+["Cálculo","¿Cuánto es 7²?","49","14","42","77","7² = 7 × 7 = 49."],
+["Cálculo","¿Cuánto es 11²?","121","22","111","112","11² = 11 × 11 = 121."],
+["Cuadrados perfectos","¿Cuál de estos números es un cuadrado perfecto?","64","60","66","68","64 = 8 × 8 = 8²."],
+["Número faltante","¿Qué número elevado al cuadrado da 81?","9","8","7","10","9 × 9 = 81."],
+["Representación","¿Qué multiplicación corresponde a 5²?","5 × 5","5 × 2","5 + 5","5 × 5 × 5","El exponente dos indica dos factores iguales."],
+["Área","Un patio cuadrado mide 6 m por lado. ¿Cuál es su área?","36 m²","12 m²","30 m²","18 m²","Área del cuadrado = lado × lado = 6 × 6 = 36 m²."],
+["Arreglos","Hay 8 filas con 8 fichas cada una. ¿Cuántas fichas hay?","64","16","56","88","8 × 8 = 8² = 64 fichas."],
+["Problemas","Una plaza cuadrada tiene 12 m por lado. ¿Qué operación representa su área?","12² = 144","12 × 2 = 24","12 + 12 = 24","12³ = 1728","El área se calcula multiplicando lado por lado: 144 m²."],
+["Razonamiento","¿Cuál afirmación es correcta?","5² = 25","5² = 10","5² = 7","5² = 52","Una potencia cuadrada no significa multiplicar por dos; significa multiplicar la base por sí misma."],
+["Identificación","¿Cuál NO es un cuadrado perfecto?","20","16","25","49","16, 25 y 49 son 4², 5² y 7²; 20 no es cuadrado de un natural."]
+],
+historia:[
+["Continentes y océanos","En el modelo de seis continentes, ¿cuál conjunto es correcto?","América, Europa, Asia, África, Oceanía y Antártida","América, Europa, Asia, África, India y Ártico","Europa, Asia, África, Oceanía, Caribe y Antártida","Norte, Sur, Este, Oeste, Centro y Antártida","La planeación trabaja con el modelo de seis continentes."],
+["Geografía","¿Qué describe mejor una región continental?","Un territorio delimitado según criterios geográficos o humanos","Un país necesariamente independiente","Una isla pequeña","Un océano","Las regiones se organizan mediante criterios diversos."],
+["Criterios regionales","Si agrupamos territorios por idioma, ¿qué criterio usamos?","Lingüístico","Climático","Económico","Religioso","El idioma compartido es un criterio lingüístico."],
+["Criterios regionales","Agrupar países por ingresos y actividades productivas usa un criterio:","Económico","Climático","Religioso","De relieve","El criterio económico considera producción, intercambio y condiciones económicas."],
+["Regiones culturales","Mesoamérica se reconoce principalmente como una región:","Histórico-cultural","Climática exclusivamente","De un solo país actual","Oceánica","Mesoamérica es una región histórico-cultural, no un país moderno."],
+["Regiones americanas","América Latina se relaciona principalmente con:","Lenguas y herencias culturales de origen latino","El clima polar","La Unión Europea","Un único gobierno","La categoría alude a rasgos lingüísticos e históricos compartidos."],
+["Europa","¿Qué afirmación es correcta sobre la Unión Europea?","Es una organización política y económica de países europeos; no equivale a todo Europa","Incluye todos los países de Europa","Es otro nombre del continente","Es un imperio de 1815","Europa es un continente; la Unión Europea es una organización integrada por algunos de sus países."],
+["Historia humana","¿En qué continente se originaron los primeros homininos conocidos?","África","Europa","Oceanía","Antártida","La evidencia científica sitúa en África los primeros homininos conocidos."],
+["Prehistoria","¿Quiénes fueron los Australopithecus?","Homininos antiguos que caminaban erguidos y vivieron en África","Los primeros agricultores modernos","Un pueblo de Europa medieval","Dinosaurios","Los Australopithecus fueron diversos homininos africanos; no deben presentarse como una única línea directa."],
+["Prehistoria","¿Qué caracteriza a los grupos cazadores-recolectores?","Obtención de alimentos mediante caza, pesca y recolección","Agricultura industrial","Vida en ciudades modernas","Comercio global","Su subsistencia dependía de recursos disponibles en el entorno."],
+["Paleolítico","¿Para qué fue importante el fuego?","Cocinar, calentarse, iluminar y protegerse","Fabricar electricidad","Construir aviones","Imprimir libros","El fuego amplió las posibilidades de supervivencia y organización."],
+["Herramientas","¿Qué material fue común en herramientas paleolíticas?","Piedra tallada","Plástico","Aluminio industrial","Vidrio templado","La piedra fue uno de los materiales fundamentales de herramientas tempranas."],
+["Formas de vida","¿Qué significa nomadismo?","Desplazarse de un lugar a otro según recursos y condiciones","Vivir siempre en una ciudad","Cultivar en un solo terreno permanentemente","Construir fábricas","Los grupos nómadas se desplazaban para obtener recursos."],
+["Neolítico","¿Qué cambios favorecieron el sedentarismo?","Agricultura, domesticación y establecimiento de aldeas","Invención del automóvil","Comercio digital","Uso de satélites","La producción de alimentos favoreció asentamientos más estables."],
+["Cronología","¿Cuál secuencia representa cambios asociados al Neolítico?","Agricultura y domesticación → aldeas","Aldeas → agricultura → herramientas de piedra","Internet → agricultura → nomadismo","Fábricas → fuego → aldeas","La agricultura y la domesticación favorecieron el establecimiento de comunidades."],
+["Comparación","¿Qué diferencia general distingue Paleolítico y Neolítico?","En el Neolítico se expandieron agricultura y sedentarismo","En el Paleolítico existían ciudades industriales","En el Neolítico desaparecieron todas las herramientas","Son exactamente iguales","Son periodos amplios con cambios graduales y diferentes ritmos según las regiones."]
+],
+ciencias:[
+["Sistema nervioso","¿Qué órgano coordina gran parte de las funciones del sistema nervioso?","Cerebro","Estómago","Fémur","Pulmón","El cerebro procesa información y coordina numerosas respuestas."],
+["Sistema nervioso","¿Qué estructura conecta el encéfalo con nervios del cuerpo y participa en la transmisión de señales?","Médula espinal","Costilla","Tibia","Piel","La médula espinal forma parte del sistema nervioso central."],
+["Organización","¿Qué estructuras integran el sistema nervioso central?","Encéfalo y médula espinal","Músculos y huesos","Piel y mucosas","Corazón y pulmones","El sistema nervioso central incluye encéfalo y médula espinal."],
+["Organización","¿Qué función cumplen los nervios periféricos?","Comunican el sistema nervioso central con el resto del cuerpo","Producen huesos","Digieren alimentos","Filtran la sangre","Los nervios transmiten información sensitiva y motora."],
+["Movimiento","¿Cuál es un movimiento voluntario?","Levantar la mano para responder","Latido del corazón","Digestión","Reflejo de retirar la mano","Los movimientos voluntarios se realizan con control consciente."],
+["Movimiento","¿Cuál es un ejemplo de movimiento involuntario?","Latido del corazón","Escribir tu nombre","Patear un balón a propósito","Levantar una mochila","El corazón late sin que tengamos que decidir cada latido."],
+["Reflejos","Retirar rápidamente la mano de algo muy caliente es principalmente:","Un acto reflejo","Una decisión matemática","Un movimiento aprendido voluntariamente","Una acción del sistema óseo","Los reflejos son respuestas rápidas y automáticas ante ciertos estímulos."],
+["Experimento","En la prueba de atrapar una regla, ¿qué se observa?","Tiempo de reacción","Fuerza de los huesos","Capacidad pulmonar","Color de ojos","La distancia recorrida por la regla ayuda a estimar el tiempo de reacción."],
+["Sistema óseo","¿Cuál es una función del sistema óseo?","Sostener y proteger el cuerpo y colaborar en el movimiento","Producir pensamientos","Destruir todos los microorganismos","Transportar oxígeno directamente","El esqueleto da soporte, protege órganos y trabaja con músculos."],
+["Esqueleto","¿Qué estructura protege el cerebro?","Cráneo","Fémur","Pelvis","Tibia","El cráneo rodea y protege el encéfalo."],
+["Columna","¿Cuál es una función importante de la columna vertebral?","Sostener el tronco y proteger la médula espinal","Producir glóbulos blancos","Filtrar el aire","Mover la mandíbula","La columna proporciona soporte y protege la médula espinal."],
+["Lesiones","¿Qué es una fractura?","Ruptura parcial o total de un hueso","Inflamación de una mucosa","Contracción del corazón","Una infección viral","Una fractura implica pérdida de continuidad del hueso."],
+["Lesiones","¿Qué es un esguince?","Lesión de ligamentos alrededor de una articulación","Ruptura de un diente","Infección de la piel","Daño en los glóbulos blancos","Un esguince ocurre cuando los ligamentos se estiran o desgarran."],
+["Prevención","¿Qué acción ayuda a prevenir lesiones al hacer deporte?","Calentar, usar equipo adecuado y respetar reglas","Empujar a otros","Ignorar el dolor intenso","Jugar en superficies peligrosas","La prevención incluye preparación, equipo y conducta segura."],
+["Inmunidad","¿Cuál es una función del sistema inmunológico?","Defender al organismo frente a agentes infecciosos","Mover los huesos","Coordinar la escritura","Producir recuerdos","El sistema inmunológico reconoce y combate agentes que pueden causar enfermedad."],
+["Barreras","¿Qué función cumple la piel?","Actúa como barrera protectora","Bombea sangre","Produce movimientos voluntarios","Forma la columna","La piel es una primera barrera física de defensa."],
+["Mucosas","¿Dónde encontramos mucosas que ayudan a proteger el organismo?","En vías respiratorias y digestivas","En los huesos largos","En el esmalte de uñas únicamente","En los tendones","Las mucosas recubren conductos y producen secreciones protectoras."],
+["Defensas","¿Qué hacen los glóbulos blancos?","Participan en la defensa inmunológica","Forman el esmalte dental","Transportan impulsos nerviosos","Almacenan calcio exclusivamente","Diversos glóbulos blancos reconocen y ayudan a combatir agentes infecciosos."],
+["Vacunas","¿Qué hacen las vacunas?","Preparan al sistema inmunológico para reconocer un agente y responder","Garantizan que nadie enferme jamás","Sustituyen la higiene","Eliminan la necesidad de dormir","Las vacunas entrenan la respuesta inmunitaria y reducen riesgos, sin garantizar protección absoluta."],
+["Hábitos","¿Qué conjunto favorece el cuidado de la salud?","Alimentación equilibrada, hidratación, descanso y actividad física","Dormir poco y no beber agua","Evitar toda actividad física","Comer siempre lo mismo","Los hábitos saludables contribuyen al funcionamiento del organismo."],
+["Prevención","¿Qué práctica ayuda a prevenir infecciones?","Lavarse las manos correctamente","Compartir botellas sin higiene","Toser sobre otras personas","Evitar limpiar heridas","La higiene de manos reduce la transmisión de microorganismos."]
+]};
+const WORLDS={lenguajes:"Ciudad de los Acuerdos",mates:"Reino de los Números",historia:"Atlas del Tiempo",ciencias:"Laboratorio Humano"};
+let current=[],idx=0,correct=0,answered=0,xp=0,start=0,clock=null,active="";let profile={};
+function show(id){["home","game","result","teacher"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id))}
+function startGame(){profile.name=document.getElementById("student").value.trim();profile.team=document.getElementById("team").value;profile.code=document.getElementById("classcode").value.trim();if(!profile.name||!profile.code){alert("Escribe tu nombre y el código de clase que te compartió tu docente.");return}quickWorld("lenguajes")}
+function quickWorld(w){if(!profile.name){profile.name=document.getElementById("student").value.trim()||"Invitado";profile.team=document.getElementById("team").value;profile.code=document.getElementById("classcode").value.trim()||"DEMO"}active=w;current=[...BANK[w]].sort(()=>Math.random()-.5).slice(0,10);idx=0;correct=0;answered=0;xp=0;start=Date.now();show("game");clearInterval(clock);clock=setInterval(()=>{let s=Math.floor((Date.now()-start)/1000);document.getElementById("timer").textContent="⏱ "+String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")},1000);render()}
+function render(){let a=current[idx];document.getElementById("worldname").textContent=WORLDS[active];document.getElementById("counter").textContent=`Desafío ${idx+1} / ${current.length}`;document.getElementById("xp").textContent=xp+" XP";document.getElementById("progress").style.width=(idx/current.length*100)+"%";document.getElementById("topic").textContent=a[0];document.getElementById("q").textContent=a[1];document.getElementById("feedback").classList.add("hidden");document.getElementById("next").classList.add("hidden");let opts=a.slice(2,6).map((v,i)=>({v,i})).sort(()=>Math.random()-.5);let box=document.getElementById("answers");box.innerHTML="";opts.forEach(o=>{let b=document.createElement("button");b.textContent=o.v;b.onclick=()=>answer(b,o.v===a[2],a[6]);box.appendChild(b)})}
+function answer(btn,ok,explain){if(document.getElementById("next").classList.contains("hidden")===false)return;answered++;if(ok){correct++;xp+=100;btn.classList.add("correct")}else{btn.classList.add("wrong");[...document.querySelectorAll("#answers button")].forEach(b=>{if(b.textContent===current[idx][2])b.classList.add("correct")})}document.querySelectorAll("#answers button").forEach(b=>b.disabled=true);let f=document.getElementById("feedback");f.classList.remove("hidden");f.innerHTML=(ok?"<b>¡Respuesta correcta! +100 XP</b><br>":"<b>Buen intento. Vamos a aprender del error.</b><br>Respuesta: "+current[idx][2]+"<br>")+explain;document.getElementById("xp").textContent=xp+" XP";document.getElementById("next").classList.remove("hidden");}
+function nextQ(){idx++;if(idx>=current.length){finish();return}render()}
+async function finish(){clearInterval(clock);let pct=Math.round(correct/answered*100),duration=Math.round((Date.now()-start)/1000);document.getElementById("resulttitle").textContent=pct>=80?"¡Misión dominada!":pct>=60?"¡Buen avance!":"¡Sigue entrenando!";document.getElementById("resulttext").textContent=`${profile.name} · ${profile.team}. Completaste ${WORLDS[active]}. Revisa las explicaciones para fortalecer lo aprendido.`;document.getElementById("scoreout").textContent=correct+"/"+answered;document.getElementById("accuracy").textContent=pct+"%";document.getElementById("xpout").textContent=xp+" XP";let record={name:profile.name,team:profile.team,code:profile.code,world:WORLDS[active],correct,total:answered,pct,xp,duration,date:new Date().toLocaleString("es-MX")};let arr=JSON.parse(localStorage.getItem("av_results")||"[]");arr.push(record);localStorage.setItem("av_results",JSON.stringify(arr));
+let synced=false;
+if(window.AV_SUPABASE && window.supabaseClient){
+ const {error}=await window.supabaseClient.from("game_results").insert({
+  student_name:record.name,team:record.team,class_code:record.code,world:record.world,
+  correct:record.correct,total:record.total,accuracy:record.pct,xp:record.xp,duration_seconds:record.duration
+ });
+ synced=!error;
+ if(error) console.warn("No se pudo sincronizar:",error.message);
+}
+document.getElementById("syncstatus").textContent=synced?"Resultado enviado a la base de datos de la clase.":"Resultado guardado localmente. La sincronización remota requiere completar config.js y las políticas de base de datos.";
+show("result")}
+function leaveGame(){clearInterval(clock);backHome()}function backHome(){show("home")}
+function showTeacher(){show("teacher")}
+async function teacherLogin(){
+ const status=document.getElementById("teacherstatus");
+ if(!window.supabaseClient){status.textContent="Falta configurar Supabase en config.js y publicar el sitio.";return}
+ const email=document.getElementById("teacheremail").value;
+ const {error}=await window.supabaseClient.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});
+ status.textContent=error?("No se pudo enviar el acceso: "+error.message):"Revisa tu correo institucional y abre el enlace de acceso. Después vuelve a este panel.";
+}
+async function loadTeacher(){
+ const status=document.getElementById("teacherstatus");
+ if(!window.supabaseClient){status.textContent="La conexión remota aún no está configurada.";return}
+ const {data:{user}}=await window.supabaseClient.auth.getUser();
+ if(!user || user.email!=="jimenez.jonathan@colegioinglessutherland.com"){status.textContent="Inicia sesión con el correo institucional autorizado.";return}
+ const {data:a,error}=await window.supabaseClient.from("game_results").select("*").order("created_at",{ascending:false}).limit(500);
+ if(error){status.textContent="No se pudieron consultar resultados: "+error.message;return}
+ document.getElementById("teacherdata").classList.remove("hidden");
+ document.getElementById("attempts").textContent=a.length;
+ document.getElementById("average").textContent=(a.length?Math.round(a.reduce((s,x)=>s+Number(x.accuracy),0)/a.length):0)+"%";
+ document.getElementById("rows").innerHTML=a.map(x=>`<tr><td>${esc(x.student_name)}</td><td>${esc(x.team)}</td><td>${esc(x.world)}</td><td>${x.correct}/${x.total}</td><td>${x.accuracy}%</td><td>${esc(new Date(x.created_at).toLocaleString("es-MX"))}</td></tr>`).join("");
+ status.textContent="Sesión docente activa: "+user.email;
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function downloadCSV(){let a=JSON.parse(localStorage.getItem("av_results")||"[]");let keys=["name","team","code","world","correct","total","pct","xp","duration","date"];let csv=[keys.join(","),...a.map(x=>keys.map(k=>'"'+String(x[k]??"").replaceAll('"','""')+'"').join(","))].join("\n");let u=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));let l=document.createElement("a");l.href=u;l.download="resultados_aventura.csv";l.click();URL.revokeObjectURL(u)}
+</script></body></html>

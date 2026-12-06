@@ -1,0 +1,22 @@
+AULA INTERACTIVA PROFE JONATHAN
+
+CONTENIDO
+- index.html: página principal de la plataforma.
+- assets/: logotipo de Profe Jonathan.
+- juegos/aventura-del-conocimiento/: primer videojuego integrado.
+
+PUBLICACIÓN EN GITHUB PAGES
+1. Descomprime este ZIP en tu computadora.
+2. Abre tu repositorio: profejonathan90/aula-interactiva-profe-jonathan.
+3. Pulsa "Añadir archivo" > "Subir archivos".
+4. Arrastra TODO el contenido que está dentro de esta carpeta (index.html, assets, juegos y LEEME_PRIMERO.txt). No subas solamente el ZIP.
+5. Escribe como mensaje: "Publicar portal Aula Interactiva y primer juego".
+6. Pulsa "Confirmar cambios".
+7. Espera unos minutos y visita:
+   https://profejonathan90.github.io/aula-interactiva-profe-jonathan/
+
+IMPORTANTE
+- La página principal y el primer videojuego quedan integrados en el mismo repositorio.
+- Los siguientes videojuegos se agregarán dentro de la carpeta juegos/ creando una carpeta propia para cada uno y una tarjeta en index.html.
+- La conexión centralizada de resultados del panel docente todavía requiere configurar un proyecto Supabase. No se debe considerar activa hasta probarla.
+- No publiques nombres completos, datos sensibles ni información personal de estudiantes.
